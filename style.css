@@ -5,8 +5,8 @@
     box-sizing: border-box;
 }
 table{
-    table-layout: fixed;
     border-collapse: collapse;
+    width: max-content;
 }
 td{
     width: var(--size);
@@ -15,8 +15,8 @@ td{
     padding: 0px;
 }
 td div {
-    height: 100%;
     width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -25,10 +25,13 @@ td div span{
     display: inline-flex;
     padding: 1px;
     width: 100%;
-    font-size: large;
+    font-size: min(4cqw, var(--size) / 3.5);
     text-align: center;
     justify-content: center;
     align-items: center;
+}
+td > div:has(span + span) span {
+    font-size: 1rem;
 }
 td div span:not(:last-child) {
     border-bottom: 1px solid black;
