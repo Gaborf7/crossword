@@ -1,5 +1,5 @@
 :root{
-    --size: 5rem;
+    --size: 2rem;
 }
 *{
     box-sizing: border-box;
@@ -7,6 +7,11 @@
 table{
     border-collapse: collapse;
     width: max-content;
+    justify-self: center;
+}
+button {
+    display: block;
+    margin: auto;
 }
 td{
     width: var(--size);
@@ -19,6 +24,8 @@ td div {
     height: 100%;
     display: flex;
     flex-direction: column;
+    background-size: contain;
+    background-repeat: no-repeat;
 }
 td div span{
     flex: auto;
@@ -30,9 +37,11 @@ td div span{
     justify-content: center;
     align-items: center;
 }
+/*
 td > div:has(span + span) span {
     font-size: 1rem;
 }
+*/
 td div span:not(:last-child) {
     border-bottom: 1px solid black;
 }
@@ -43,7 +52,9 @@ input{
     border: none;
     padding: 1px;
     text-align: center;
-    font-size: 2rem;
+    font-size: 1.5rem;
+    font-family: cursive;
+    text-transform: capitalize;
     
 }
 .border{
@@ -57,4 +68,8 @@ input{
 }
 .incorrect{
     background-color:rgba(100, 0, 12, 0.403);
+}
+img{
+    width: 100%;
+    height: 100%;
 }
