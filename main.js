@@ -114,7 +114,7 @@ for(let i=0; i<rows; i++){
         else {
             matrix[i][j].type = "normal";
             if(i == 13 && j == 1){
-                matrix[i][j].content = newElement(currentBlock, "input", undefined, {type: "text", maxLength: "1", value: "l", readonly: "true"});
+                matrix[i][j].content = newElement(currentBlock, "input", undefined, {type: "text", maxLength: "1", value: "l", readOnly: "true"});
             }
             else matrix[i][j].content = newElement(currentBlock, "input", undefined, {type: "text", maxLength: "1"});
         }
