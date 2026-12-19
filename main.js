@@ -6,8 +6,8 @@ function newElement(parent, tag, text="", params={}, prepend = false){
 
 const prompts = [ // only for filling up at beginning!
     {row: 1, col: 2, text: "A megfejtés", sol: "nézdottisegy"},
-    {row: 14, col: 1, text: "Megfejtés folytatódik ==>", sol: ""},
-    {row: 14, col: 2, text: "L", sol: "égyszelídítő"},
+    {row: 14, col: 1, text: "Megfejtés folytatódik ==>", sol: "légyszelídítő"},
+    /* {row: 14, col: 2, text: "L", sol: "égyszelídítő"}, */
     {row: 1, col: 1, text: "A Pasaréti Palló Imre ___.", sol: "énekkar"},
     {row: 1, col: 3, text: "Ez a Gabó 70x7 széket is ___?!", sol: "elbír"},
     {row: 1, col: 4, text: "Akta közepe!", sol: "kt"},
@@ -113,8 +113,10 @@ for(let i=0; i<rows; i++){
         if(currentPrompts.length > 0) matrix[i][j].type = "prompt";
         else {
             matrix[i][j].type = "normal";
-            // `${i+1}, ${j+1}`;
-            matrix[i][j].content = newElement(currentBlock, "input", undefined, {type: "text", maxLength: "1"});
+            if(i == 13 && j == 1){
+                matrix[i][j].content = newElement(currentBlock, "input", undefined, {type: "text", maxLength: "1", value: "l", readonly: "true"});
+            }
+            else matrix[i][j].content = newElement(currentBlock, "input", undefined, {type: "text", maxLength: "1"});
         }
     }
 }
@@ -131,11 +133,11 @@ function read(dir, start, amount, select=""){
         if(matrix[i][j].type == "prompt") return err;
         if(matrix[i][j].type == "image") return err;
 
-        str += matrix[i][j].content.value.toLowerCase();
+        str += matrix[i][j].content.value;
         if(select != "") matrix[i][j].content.parentElement.className = select; 
         (dir == "right") ? j++ : i++;
     }
-    return str;
+    return str.toLowerCase();
 
 }
 matrix.forEach((row, i) => {
