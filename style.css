@@ -4,10 +4,14 @@
 *{
     box-sizing: border-box;
 }
+#cw-wrapper{
+    overflow: auto;
+}
 table{
     border-collapse: collapse;
     width: max-content;
     justify-self: center;
+    margin: auto;
 }
 button {
     display: block;
